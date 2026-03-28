@@ -1,0 +1,37 @@
+/* ─── DESIGN TOKENS ─────────────────────────────────────────────────────────
+   All visual decisions live here. Change these to retheme the entire app.
+   ──────────────────────────────────────────────────────────────────────────── */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap');
+
+:root {
+  /* Slide canvas */
+  --slide-bg: #0f0f0f;
+  --slide-width: 1080px;
+  --slide-height: 1080px; /* overridden per ratio */
+
+  /* Typography */
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Inter', sans-serif;
+  --color-heading: #ffffff;
+  --color-body: #cccccc;
+  --color-accent: #e8c468;
+  --color-muted: #666666;
+
+  /* Branding bar */
+  --brand-bg: #0f0f0f;
+  --brand-border: #222222;
+
+  /* Layout spacing */
+  --slide-padding: 72px;
+  --header-height: 80px;
+  --footer-height: 64px;
+
+  /* App UI (not the slide) */
+  --ui-bg: #1a1a1a;
+  --ui-surface: #242424;
+  --ui-border: #333333;
+  --ui-text: #eeeeee;
+  --ui-text-muted: #888888;
+  --ui-accent: #e8c468;
+}

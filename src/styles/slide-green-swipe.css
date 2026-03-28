@@ -1,0 +1,389 @@
+/* ─── GREEN SWIPE TEMPLATE ────────────────────────────────────────────────────
+   Rounded cards: white content slides + lime-green cover/closing slides.
+   All dimensions at 1080px full-res; preview scales via CSS transform.
+   ──────────────────────────────────────────────────────────────────────────── */
+
+/* ── Tokens ── */
+.sgs {
+  --sgs-green: #AADF00;
+  --sgs-black: #1A1A1A;
+  --sgs-white: #FFFFFF;
+  --sgs-ghost: rgba(0, 0, 0, 0.055);
+  --sgs-muted: #888888;
+  --sgs-border: #E0E0E0;
+  --sgs-pad: 80px;
+  --sgs-header-h: 96px;
+  --sgs-footer-h: 116px;
+  /* swipe row - taller for breathing room below arrows */
+  --sgs-radius: 48px;
+}
+
+/* ── Base ── */
+.sgs {
+  position: relative;
+  width: var(--slide-width);
+  height: var(--slide-height);
+  background: #F8F8F8;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex-shrink: 0;
+  font-family: 'Inter', sans-serif;
+  box-sizing: border-box;
+  color: var(--sgs-black);
+  border-radius: var(--sgs-radius);
+}
+
+.sgs--portrait {
+  --slide-height: 1350px;
+}
+
+/* ════════════════════════════════════════════════════════
+   HEADER  (logo + name left | compact badge right)
+   ════════════════════════════════════════════════════════ */
+.sgs__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--sgs-pad);
+  height: var(--sgs-header-h);
+  flex-shrink: 0;
+  border-bottom: 2px solid var(--sgs-border);
+  background: var(--sgs-white);
+  position: relative;
+  z-index: 2;
+}
+
+.sgs__header--cover {
+  border-bottom-color: rgba(0, 0, 0, 0.12);
+  background: transparent;
+}
+
+.sgs__header-brand {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.sgs__logo {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  border-radius: 14px;
+  flex-shrink: 0;
+}
+
+.sgs__logo-placeholder {
+  width: 60px;
+  height: 60px;
+  border-radius: 14px;
+  background: var(--sgs-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 26px;
+  color: var(--sgs-black);
+  flex-shrink: 0;
+}
+
+.sgs__app-name {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--sgs-black);
+  letter-spacing: -0.01em;
+}
+
+/* ════════════════════════════════════════════════════════
+   FOOTER  (swipe / end-marker row only)
+   ════════════════════════════════════════════════════════ */
+.sgs__footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--sgs-footer-h);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 2;
+}
+
+.sgs__swipe-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 var(--sgs-pad) 48px;
+}
+
+.sgs__swipe-line {
+  flex: 1;
+  height: 2px;
+  background: var(--sgs-border);
+}
+
+.sgs__footer--cover .sgs__swipe-line {
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.sgs__swipe-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.sgs__swipe-arrows {
+  font-size: 80px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.08em;
+  opacity: 0.18;
+  color: var(--sgs-black);
+  user-select: none;
+}
+
+.sgs__footer--cover .sgs__swipe-arrows {
+  opacity: 0.22;
+}
+
+.sgs__swipe-text {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--sgs-muted);
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sgs__footer--cover .sgs__swipe-text {
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.sgs__end-marker {
+  font-size: 36px;
+  color: var(--sgs-muted);
+  opacity: 0.55;
+  user-select: none;
+}
+
+.sgs__footer--cover .sgs__end-marker {
+  color: rgba(0, 0, 0, 0.40);
+}
+
+/* ════════════════════════════════════════════════════════
+   GHOST WATERMARK NUMBER  (content cards only)
+   ════════════════════════════════════════════════════════ */
+.sgs__ghost-num {
+  position: absolute;
+  right: -20px;
+  bottom: calc(var(--sgs-footer-h) - 40px);
+  font-size: 420px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--sgs-ghost);
+  pointer-events: none;
+  user-select: none;
+  letter-spacing: -0.05em;
+  z-index: 0;
+}
+
+/* ════════════════════════════════════════════════════════
+   OPENING COVER SLIDE
+   ════════════════════════════════════════════════════════ */
+.sgs--cover {
+  background: var(--sgs-green);
+}
+
+.sgs__cover-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 56px;
+  padding: 40px var(--sgs-pad) calc(var(--sgs-footer-h) + 20px);
+  position: relative;
+  z-index: 1;
+}
+
+.sgs__cover-title {
+  font-size: 110px;
+  font-weight: 900;
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+  color: var(--sgs-black);
+  margin: 0;
+}
+
+.sgs__cta-pill {
+  display: inline-block;
+  align-self: flex-start;
+  border: 2px solid rgba(0, 0, 0, 0.35);
+  border-radius: 100px;
+  padding: 18px 52px;
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--sgs-black);
+  letter-spacing: 0.01em;
+}
+
+/* ════════════════════════════════════════════════════════
+   CLOSING SLIDE (last cover) - centred brand layout
+   ════════════════════════════════════════════════════════ */
+.sgs--closing .sgs__closing-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  padding: 60px var(--sgs-pad) calc(var(--sgs-footer-h) + 40px);
+  position: relative;
+  z-index: 1;
+}
+
+/* Large centred logo */
+.sgs__closing-logo {
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+  border-radius: 36px;
+  flex-shrink: 0;
+}
+
+.sgs__closing-logo-placeholder {
+  width: 160px;
+  height: 160px;
+  border-radius: 36px;
+  background: rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 64px;
+  color: var(--sgs-black);
+}
+
+/* App name below logo */
+.sgs__closing-name {
+  font-size: 40px;
+  font-weight: 800;
+  color: var(--sgs-black);
+  letter-spacing: -0.02em;
+}
+
+/* Main headline */
+.sgs__closing-title {
+  font-size: 88px;
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--sgs-black);
+  margin: 0;
+  text-align: center;
+}
+
+/* CTA sentence above the badge */
+.sgs__closing-cta {
+  font-size: 28px;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.60);
+  margin: 0;
+  text-align: center;
+  letter-spacing: 0.01em;
+}
+
+/* ════════════════════════════════════════════════════════
+   CONTENT CARD
+   ════════════════════════════════════════════════════════ */
+.sgs--card {
+  background: var(--sgs-white);
+}
+
+.sgs__card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px var(--sgs-pad) calc(var(--sgs-footer-h) + 20px);
+  gap: 28px;
+  position: relative;
+  z-index: 1;
+}
+
+.sgs__title {
+  font-size: 88px;
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--sgs-black);
+  margin: 0;
+}
+
+.sgs__title-line {
+  width: 160px;
+  height: 7px;
+  background: var(--sgs-green);
+  border-radius: 4px;
+  flex-shrink: 0;
+  margin-top: -8px;
+}
+
+.sgs__subtitle {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--sgs-black);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.sgs__text {
+  font-size: 27px;
+  line-height: 1.65;
+  color: var(--sgs-muted);
+  margin: 0;
+  font-weight: 400;
+  max-width: 680px;
+}
+
+/* Source citation - auto-split from body or supplied as slide.source */
+.sgs__source {
+  font-size: 20px;
+  line-height: 1.5;
+  color: rgba(0, 0, 0, 0.40);
+  margin: 0;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  padding-top: 18px;
+  border-top: 1.5px solid var(--sgs-border);
+  max-width: 680px;
+}
+
+.sgs__semi-circle {
+  position: absolute;
+  bottom: calc(var(--sgs-footer-h) - 10px);
+  right: -80px;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: var(--sgs-green);
+  opacity: 0.25;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── 4:5 overrides ── */
+.sgs--portrait .sgs__cover-title {
+  font-size: 92px;
+}
+
+.sgs--portrait .sgs__closing-title {
+  font-size: 76px;
+}
+
+.sgs--portrait .sgs__title {
+  font-size: 74px;
+}
+
+.sgs--portrait .sgs__ghost-num {
+  font-size: 360px;
+}

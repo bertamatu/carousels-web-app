@@ -1,0 +1,26 @@
+{
+  "config": {
+    "appName": "MyApp",
+    "appStoreUrl": "apps.apple.com/app/myapp",
+    "logoUrl": "",
+    "aspectRatio": "1:1"
+  },
+  "slides": [
+    {
+      "title": "Build faster.",
+      "body": "The tools you need to ship your next big idea — without the overhead."
+    },
+    {
+      "title": "Stay focused.",
+      "body": "Distraction-free workflows designed for creators who move fast."
+    },
+    {
+      "title": "Ship with confidence.",
+      "body": "Built-in analytics, crash reporting, and user feedback — all in one place."
+    },
+    {
+      "title": "Get started today.",
+      "body": "Download on the App Store and join thousands of makers already building."
+    }
+  ]
+}
